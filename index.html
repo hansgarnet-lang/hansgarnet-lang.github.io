@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Day</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      background: linear-gradient(135deg, #0f0220 0%, #2e003e 50%, #4b0082 100%);
+      color:white;
+      font-family:'Poppins',sans-serif;
+      overflow-x:hidden;
+      position: relative;
+    }
+
+    /* Soft Stars Background with more variety */
+    .stars{position:fixed;inset:0;pointer-events:none;z-index:1}
+    .star{position:absolute;width:2px;height:2px;border-radius:50%;background:white;opacity:.7;box-shadow:0 0 8px rgba(255,255,255,0.8);animation:blink 3s infinite ease}
+    .star.large{width:4px;height:4px;opacity:.9}
+    .star.medium{width:3px;height:3px}
+    @keyframes blink{0%,100%{opacity:0.3;transform:scale(1)} 50%{opacity:1;transform:scale(1.5)}}
+
+    /* Section Wrapper */
+    section{min-height:100vh;padding:100px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:2}
+
+    /* Top Title */
+    .main-title{
+      font-family:'Great Vibes';
+      font-size:4rem;
+      color:#ffc5ff;
+      text-shadow:0 0 30px rgba(255,150,255,.5), 0 0 60px rgba(255,150,255,.3);
+      margin-bottom:20px;
+      opacity:0;
+      animation:fadeUp 2s forwards, glow 3s ease-in-out infinite alternate;
+    }
+
+    .subtext{max-width:700px;line-height:1.7;color:#f2d9ff;font-size:1.05rem;opacity:0;animation:fadeUp 2s .7s forwards}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes glow { from { text-shadow: 0 0 30px rgba(255,150,255,.5); } to { text-shadow: 0 0 50px rgba(255,150,255,.8); } }
+
+    /* Heart Letter Box */
+    .letter-box{
+      margin-top:40px;
+      padding:40px 30px;
+      max-width:900px;
+      border-radius:25px;
+      background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+      box-shadow:0 0 40px rgba(255,255,255,.1), inset 0 0 20px rgba(255,255,255,.05);
+      backdrop-filter:blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      opacity:0;
+      animation:fadeUp 2s 1.3s forwards, float 4s ease-in-out infinite;
+    }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .letter-title{
+      font-family:'Great Vibes';
+      font-size:2rem;
+      color:#ffd4ff;
+      margin-bottom:15px;
+      text-shadow: 0 0 15px rgba(255,212,255,0.5);
+    }
+
+    .letter-text{color:#edd9ff;line-height:1.8;font-size:1rem;text-align:left}
+
+    /* Music Section */
+    .songs-title{
+      font-family:'Great Vibes';
+      font-size:3rem;
+      color:#ffccff;
+      margin-bottom:25px;
+      text-shadow:0 0 20px rgba(255,255,255,.3);
+      animation: fadeUp 2s forwards;
+    }
+
+    .song-card{
+      background:linear-gradient(120deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+      box-shadow:0 0 40px rgba(255,255,255,.15);
+      border-radius:25px;
+      padding:25px;
+      display:flex;
+      align-items:center;
+      gap:25px;
+      margin-top:25px;
+      max-width:850px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .song-card:hover { transform: translateY(-5px); box-shadow: 0 10px 50px rgba(255,255,255,.25); }
+
+    .disc{
+      width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle,#b36dff,#852bff,#1d0037);
+      box-shadow:0 0 40px rgba(255,255,255,.4), inset 0 0 20px rgba(139,69,255,0.3);
+      position:relative;
+      transition:.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      text-shadow: 0 0 10px white;
+    }
+
+    .disc:hover{transform:scale(1.04);box-shadow:0 0 60px rgba(255,255,255,.7)}
+    .disc.playing{animation:spin 7s linear infinite}
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .disc::after{content:'';width:40px;height:40px;background:white;border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+    .song-info{text-align:left}
+    .song-name{font-size:1.4rem;font-weight:600;color:#ffd4ff}
+    .song-artist{opacity:.8;margin-top:4px;color:#edd9ff}
+
+    .play-btn{
+      width:45px;height:45px;border:2px solid white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:.3s;background: rgba(255,255,255,0.1);
+    }
+
+    .play-btn:hover{background:white;color:#3b0073; transform: scale(1.1); }
+
+    /* Final Heart Section */
+    .heart-message-title{
+      margin-top:60px;font-family:'Great Vibes';font-size:3rem;color:#ffd9ff;text-shadow: 0 0 20px rgba(255,217,255,0.5);animation: fadeUp 2s forwards;
+    }
+
+    .final-text{max-width:800px;margin-top:20px;line-height:1.8;color:#f1dbff;animation: fadeUp 2s 0.5s forwards;border: 3px solid #ffccff;background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));padding: 20px;border-radius: 15px;position: relative;}
+
+    /* Confetti Effect (subtle) */
+    .confetti {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffccff;
+      opacity: 0.7;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media(max-width:700px){
+      .disc{width:150px;height:150px}
+      .song-card{flex-direction:column;text-align:center}
+      .song-info{text-align:center}
+      .main-title{font-size:3rem}
+      .songs-title{font-size:2.5rem}
+      .heart-message-title{font-size:2.5rem}
+    }
+/* ===== INTRO SECTION ===== */
+.intro{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  text-align:center;
+  z-index:2;
+}
+
+.intro-top{
+  position:absolute;
+  top:30px;
+  left:40px;
+  font-family:'Great Vibes';
+  font-size:1.4rem;
+  color:#f2d9ff;
+  opacity:.9;
+}
+
+.intro-content{
+  animation:fadeUp 2s forwards;
+}
+
+.intro-small{
+  letter-spacing:3px;
+  font-size:.75rem;
+  color:#cbb6ff;
+  margin-bottom:10px;
+}
+
+.intro-name{
+  font-family:'Great Vibes';
+  font-size:4.8rem;
+  color:#e7c6ff;
+  text-shadow:
+    0 0 25px rgba(255,200,255,.6),
+    0 0 60px rgba(200,150,255,.3);
+}
+
+.intro-sub{
+  margin-top:15px;
+  font-size:1.5rem;
+  color:#d9c8ff;
+}
+
+.intro-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:25px;
+}
+
+.intro-divider span{
+  width:40px;
+  height:1px;
+  background:rgba(255,255,255,.4);
+}
+
+.intro-divider i{
+  width:6px;
+  height:6px;
+  background:#fff;
+  border-radius:50%;
+  opacity:.8;
+}
+
+.intro-scroll{
+  position:absolute;
+  bottom:30px;
+  font-size:1.5rem;
+  opacity:.7;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(8px)}
+}
+
+@media(max-width:700px){
+  .intro-name{font-size:3.5rem}
+}
+
+  </style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="confetti" id="confetti"></div>
+
+<!-- INTRO SECTION -->
+<section class="intro">
+  <div class="intro-top">A Special Day</div>
+
+  <div class="intro-content">
+    <div class="intro-small">A WEBSITE FOR THE PERSON WHO HAVE A</div>
+    <h1 class="intro-name">Beautiful Soul</h1>
+    <div class="intro-sub">Happy Birthday</div>
+
+    <div class="intro-divider">
+      <span></span>
+      <i></i>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="intro-scroll">↓</div>
+</section>
+
+<!-- SECTION 1 -->
+<section>
+  <h1 class="main-title">One Last Thing... ♥</h1>
+  <p class="subtext">As you blow out your candles on your cake, i just want you to know how truly special you are, how deeply appreciated, and how deserving you are of happiness, peace and love. Even if life took us different ways, the warmth you left remains.</p>
+
+  <div class="letter-box">
+    <h2 class="letter-title">A Message From The Heart</h2>
+    <p class="letter-text">
+      I hope you know that you are truly special. Even from miles away, the way you express yourself and the moments we’ve shared online have left a strong impression on me. I just want you to know that i will be moving on and letting go of our past this time. I made this website as a way to show how much i truly care about you. Since you share a birthday with one of my friends, you popped into my mind, and i couldn’t help but make this little surprise. Though we haven’t met in person, and i haven’t heard your laugh irl, i want you to know i am genuinely happy for the beautiful life ahead of you.
+      <br><br>
+      May this year bring you closer to the dreams you've kept in your heart. May you find love that feels safe, friendships that make you feel understood, and moments that take your breath away.
+      <br><br>
+      With warmth, respect, and sincere wishes — Happy Birthday. 💜
+    </p>
+  </div>
+</section>
+
+<!-- SONGS SECTION -->
+<section>
+  <h2 class="songs-title">Songs That Remind Me of You ✧</h2>
+
+  <div class="song-card" onclick="toggleSong(0)">
+    <div class="disc" id="disc0"></div>
+    <div class="song-info">
+      <div class="song-name">Just The Way You Are</div>
+      <div class="song-artist">Bruno Mars</div>
+    </div>
+    <div class="play-btn">▶</div>
+  </div>
+
+  <div class="song-card" onclick="toggleSong(1)">
+    <div class="disc" id="disc1"></div>
+    <div class="song-info">
+      <div class="song-name">Nothing</div>
+      <div class="song-artist">Bruno Major</div>
+    </div>
+    <div class="play-btn">▶</div>
+  </div>
+
+  <div class="song-card" onclick="toggleSong(2)">
+    <div class="disc" id="disc2"></div>
+    <div class="song-info">
+      <div class="song-name">Marry You</div>
+      <div class="song-artist">Bruno Mars</div>
+    </div>
+    <div class="play-btn">▶</div>
+  </div>
+
+  <!-- Placeholder audios; replace with actual song URLs (ensure royalty-free or licensed) -->
+  <audio class="audio" src="justthewayyouare.mp3"></audio>
+  <audio class="audio" src="nothing.mp3"></audio>
+  <audio class="audio" src="marryyou.mp3"></audio>
+
+</section>
+
+<!-- LAST SECTION -->
+<section>
+  <h2 class="heart-message-title">A Special Wish, Always</h2>
+  <p class="final-text">Whatever life brings, i hope it’s kind to you. I hope you feel loved, valued, and celebrated. Not just today, but every day. Happy birthday, Niknak. May your life continue to shine beautifully, just like you always have. ✨</p>
+</section>
+
+<script>
+const starBox = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  let s = document.createElement('div');
+  s.className = 'star';
+  if (i % 10 === 0) s.classList.add('large');
+  else if (i % 5 === 0) s.classList.add('medium');
+  s.style.top = Math.random() * 100 + '%';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.animationDuration = (2 + Math.random() * 3) + 's';
+  s.style.animationDelay = Math.random() * 3 + 's';
+  starBox.appendChild(s);
+}
+
+// Confetti effect
+const confettiBox = document.getElementById('confetti');
+for (let i = 0; i < 50; i++) {
+  let c = document.createElement('div');
+  c.className = 'confetti-piece';
+  c.style.left = Math.random() * 100 + '%';
+  c.style.animationDelay = Math.random() * 5 + 's';
+  c.style.background = ['#ffccff', '#dda0dd', '#b19cd9'][Math.floor(Math.random() * 3)];
+  confettiBox.appendChild(c);
+}
+
+const audios = document.querySelectorAll('.audio');
+const discs = document.querySelectorAll('.disc');
+
+function toggleSong(i) {
+  audios.forEach((audio, index) => {
+    if (index === i) {
+      if (audio.paused) {
+        audio.play();
+        discs[index].classList.add('playing');
+      } else {
+        audio.pause();
+        discs[index].classList.remove('playing');
+      }
+    } else {
+      audio.pause();
+      discs[index].classList.remove('playing');
+    }
+  });
+}
+</script>
+
+</body>
+</html>
